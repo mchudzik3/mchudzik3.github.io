@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madison Chudzik</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --sky:#1e1b3a;--sky-mid:#2a2650;--sky-light:#3d3870;--moon:#f5f0d8;
+  --amber:#e8a94a;--amber-glow:rgba(232,169,74,0.12);
+  --ink:#e8e4f0;--muted:#9b96b8;--border:rgba(232,169,74,0.18);
+  --serif:'Crimson Pro',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+body{font-family:var(--sans);color:var(--ink);background:var(--sky);line-height:1.6;font-size:16px}
+.site{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.5rem;border-bottom:0.5px solid var(--border);margin-bottom:3rem}
+.nav-name{font-family:var(--serif);font-size:1.1rem;font-weight:300;color:var(--moon);letter-spacing:0.02em}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:0.8rem;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;font-weight:400;transition:color 0.2s;cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--amber)}
+.hero{display:block;margin-bottom:2rem}
+.eyebrow{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:500;margin-bottom:0.75rem}
+h1{font-family:var(--serif);font-size:2.8rem;font-weight:300;line-height:1.18;margin-bottom:1rem;color:var(--moon)}
+h1 em{font-style:italic;color:var(--amber)}
+.tagline{font-size:1rem;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:1.5rem}
+.hero-meta{display:flex;flex-direction:column;gap:0.45rem}
+.meta-item{font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:0.6rem}
+.meta-dot{width:3px;height:3px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.meta-link{color:var(--amber);text-decoration:none;border-bottom:0.5px solid rgba(232,169,74,0.35);transition:border-color 0.2s}
+.meta-link:hover{border-color:var(--amber)}
+section{margin-bottom:3.5rem}
+.section-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);font-weight:500;margin-bottom:1.25rem;padding-bottom:0.5rem;border-bottom:0.5px solid var(--border)}
+.about-text{font-size:1rem;color:#c8c4dc;line-height:1.85;max-width:680px}
+.about-text p+p{margin-top:1rem}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.research-card{background:var(--sky-mid);border:0.5px solid var(--border);border-radius:6px;padding:1.25rem 1.4rem;transition:border-color 0.2s,background 0.2s}
+.research-card:hover{border-color:rgba(232,169,74,0.45);background:var(--sky-light)}
+.research-card h3{font-family:var(--serif);font-size:1.05rem;font-weight:400;margin-bottom:0.5rem;color:var(--moon);line-height:1.35}
+.research-card p{font-size:0.875rem;color:var(--muted);line-height:1.65}
+.tag{display:inline-block;font-size:0.68rem;background:var(--amber-glow);color:var(--amber);padding:0.15rem 0.65rem;border-radius:20px;font-weight:500;margin-top:0.75rem;letter-spacing:0.04em;text-transform:uppercase;border:0.5px solid rgba(232,169,74,0.25)}
+.pub-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;background:var(--sky-mid);border:0.5px solid var(--border);border-radius:8px;text-align:center;gap:0.6rem}
+.pub-soon-title{font-family:var(--serif);font-size:1.4rem;font-weight:300;color:var(--moon);font-style:italic}
+.pub-soon-sub{font-size:0.85rem;color:var(--muted)}
+.contact-note{font-size:0.9rem;color:var(--muted);max-width:480px;margin-bottom:1rem;line-height:1.7}
+.contact-row{display:flex;gap:0.75rem;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.82rem;padding:0.5rem 1.1rem;border:0.5px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);text-decoration:none;font-family:var(--sans);cursor:pointer;transition:all 0.2s;letter-spacing:0.02em}
+.contact-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--amber-glow)}
+.skyline-wrap{width:100%;height:110px;margin-bottom:3rem;position:relative;overflow:hidden}
+.skyline-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.moon-accent{position:absolute;top:1.5rem;right:1.5rem;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--moon);clip-path:inset(0 0 0 10px);opacity:0.4;pointer-events:none}
+.hidden{display:none}
+/* To add your photo later, replace the comment below with:
+   <img src="your-photo.jpg" style="width:280px;height:350px;object-fit:cover;object-position:center top;border-radius:4px;border:0.5px solid rgba(232,169,74,0.18);" alt="Madison Chudzik"> */
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="moon-accent"></div>
+  <nav>
+    <span class="nav-name">Madison Chudzik</span>
+    <div class="nav-links">
+      <a class="active" onclick="showTab('about',this)">About</a>
+      <a onclick="showTab('research',this)">Research</a>
+      <a onclick="showTab('publications',this)">Publications</a>
+      <a onclick="showTab('media',this)">Media</a>
+    </div>
+  </nav>
+
+  <div id="tab-about">
+    <div class="hero">
+      <p class="eyebrow">PhD Candidate &middot; Biology</p>
+      <h1>Tracking nocturnal migrants to build <em>bird-friendly cities</em></h1>
+      <p class="tagline">I study why certain migratory species are disproportionately vulnerable to building collisions, connecting species traits and social flight behavior with collision data, morphology, and nocturnal flight calls.</p>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-dot"></span> Department of Biology, Duke University</div>
+        <div class="meta-item"><span class="meta-dot"></span> Advisor: <a class="meta-link" href="https://saralipshutz.wordpress.com/" target="_blank">Dr. Sara Lipshutz</a></div>
+        <div class="meta-item"><span class="meta-dot"></span> Expected graduation: 2028</div>
+      </div>
+    </div>
+    <div class="skyline-wrap"><canvas id="skyline"></canvas></div>
+    <section>
+      <div class="section-label">About</div>
+      <div class="about-text">
+        <p>I'm a PhD candidate at the intersection of urbanization and avian ecology, studying nocturnal flight calls and bird-building collisions in Chicago, Illinois. My research explores the behavioral, morphological, and social dimensions of collision risk, with the goal of understanding and ultimately reducing bird mortality in one of North America's most important migratory corridors.</p>
+        <p>Before my PhD, I completed my B.S. in Fish, Wildlife, and Conservation Biology at Colorado State University, where I worked in the Sound and Light Ecology Lab studying noise pollution in national parks and nocturnal flight calls. I've since worked as an Acoustic Ecologist for Grand Canyon National Park and as a Policy Intern for the Wildlife Society, experiences that shaped my passion for translating science to the general public and conducting research that informs conservation policy.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-research" class="hidden">
+    <section>
+      <div class="section-label">Research</div>
+      <div class="research-grid">
+        <div class="research-card">
+          <h3>Nocturnal flight call behavior in cities</h3>
+          <p>Using autonomous recording units to monitor the nocturnal flight calls of migrating songbirds over urban landscapes, asking how artificial light and weather shape call rates.</p>
+          <span class="tag">Acoustic ecology</span>
+        </div>
+        <div class="research-card">
+          <h3>Bird&ndash;building collision risk</h3>
+          <p>Integrating museum specimens, collision mortality data, and species life history traits to identify which morphological and behavioral characteristics make certain migrants disproportionately prone to window strikes.</p>
+          <span class="tag">Conservation</span>
+        </div>
+        <div class="research-card" style="grid-column:1 / -1">
+          <h3>Campus collision monitoring at Duke</h3>
+          <p>As part of Duke's window strike monitoring program, volunteers conduct systematic building surveys across campus to document bird-window collisions, identify high-risk structures, and build a long-term dataset linking collision patterns to building features, surrounding habitat, and seasonal migration timing.</p>
+          <span class="tag">Community science</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-publications" class="hidden">
+    <section>
+      <div class="section-label">Publications</div>
+      <div class="pub-soon">
+        <div style="font-size:28px;opacity:0.5">&sim;</div>
+        <div class="pub-soon-title">Taking flight soon</div>
+        <div class="pub-soon-sub">Research in progress &mdash; check back for upcoming publications.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="tab-media" class="hidden">
+    <section>
+      <div class="section-label">Media &amp; Public Outreach</div>
+      <div class="pub-soon">
+        <div style="font-size:28px;opacity:0.5">&sim;</div>
+        <div class="pub-soon-title">More to come</div>
+        <div class="pub-soon-sub">Articles, interviews, and outreach features will appear here.</div>
+      </div>
+    </section>
+  </div>
+
+  <section style="margin-top:1rem">
+    <div class="section-label">Contact</div>
+    <p class="contact-note">I'm always happy to connect with other researchers, bird lovers, journalists, or anyone interested in bird-friendly cities.</p>
+    <div class="contact-row">
+      <a class="contact-btn" href="mailto:madison.chudzik@duke.edu">&#9993; Email</a>
+      <a class="contact-btn" href="https://twitter.com/chudzikmadi" target="_blank">&#120143; @chudzikmadi</a>
+    </div>
+  </section>
+</div>
+
+<script>
+function showTab(id,el){
+  ['about','research','publications','media'].forEach(t=>{document.getElementById('tab-'+t).classList.add('hidden');});
+  document.getElementById('tab-'+id).classList.remove('hidden');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+const canvas=document.getElementById('skyline');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=canvas.offsetWidth*devicePixelRatio;canvas.height=canvas.offsetHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);}
+resize();
+const W=()=>canvas.offsetWidth,H=()=>canvas.offsetHeight;
+const buildings=[];
+function initBuildings(){buildings.length=0;let x=0;const w=W(),h=H();while(x<w+60){const bw=28+Math.random()*38,bh=30+Math.random()*(h*0.72);buildings.push({x,w:bw,h:bh});x+=bw+1+Math.random()*4;}}
+initBuildings();
+const windows=[];
+function initWindows(){windows.length=0;const h=H();buildings.forEach(b=>{const cols=Math.floor(b.w/9),rows=Math.floor(b.h/10);for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)if(Math.random()<0.35)windows.push({x:b.x+4+c*9,y:h-b.h+5+r*10,lit:Math.random()<0.6,flicker:Math.random()<0.05,phase:Math.random()*Math.PI*2});});}
+initWindows();
+function makeBird(x,y,speed,scale,opacity){return{x,y,speed,scale,opacity,wingPhase:Math.random()*Math.PI*2,wingSpeed:2.5+Math.random()*2};}
+const birds=[];
+function spawnBird(){const h=H();birds.push(makeBird(-25,8+Math.random()*(h*0.68),0.55+Math.random()*1.0,0.55+Math.random()*0.85,0.5+Math.random()*0.45));}
+for(let i=0;i<5;i++)birds.push(makeBird(Math.random()*W(),8+Math.random()*(H()*0.65),0.55+Math.random()*1.0,0.55+Math.random()*0.85,0.5+Math.random()*0.45));
+function drawBird(b,t){const s=b.scale,wing=Math.sin(b.wingPhase+t*b.wingSpeed);ctx.save();ctx.translate(b.x,b.y);ctx.globalAlpha=b.opacity;ctx.strokeStyle='#c8c4dc';ctx.lineWidth=1.2*s;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-7*s,-5*s*wing,-14*s,0);ctx.moveTo(0,0);ctx.quadraticCurveTo(7*s,-5*s*wing,14*s,0);ctx.stroke();ctx.restore();}
+let last=0,spawnTimer=0;
+function draw(ts){const dt=Math.min((ts-last)/1000,0.05);last=ts;const w=W(),h=H();ctx.clearRect(0,0,w,h);const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#1e1b3a');grad.addColorStop(1,'#2a2650');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.arc(w*0.82,18,11,0,Math.PI*2);ctx.fillStyle='#f5f0d8';ctx.globalAlpha=0.85;ctx.fill();ctx.beginPath();ctx.arc(w*0.82+6,16,10,0,Math.PI*2);ctx.fillStyle='#1e1b3a';ctx.fill();ctx.restore();ctx.fillStyle='#1a1730';buildings.forEach(b=>ctx.fillRect(b.x,h-b.h,b.w,b.h));const t=ts/1000;windows.forEach(win=>{if(!win.lit)return;let alpha=0.75;if(win.flicker)alpha=0.4+0.35*Math.abs(Math.sin(win.phase+t*1.8));ctx.fillStyle='rgba(240,190,90,'+alpha+')';ctx.fillRect(win.x,win.y,4,4);});spawnTimer+=dt;if(spawnTimer>3+Math.random()*2&&birds.length<10){spawnBird();spawnTimer=0;}for(let i=birds.length-1;i>=0;i--){const b=birds[i];b.x+=b.speed*60*dt;drawBird(b,t);if(b.x>w+40)birds.splice(i,1);}requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
